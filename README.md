@@ -161,6 +161,7 @@ def main():
 
     contract = w3.eth.contract(address=VAULT, abi=ABI)
 
+    # Check the hash on-chain before spending any gas
     computed_hash = Web3.keccak(text=SOLUTION)
     onchain_hash = contract.functions.targetHash().call()
     print("[*] keccak256(SOLUTION):", computed_hash.hex())
@@ -198,6 +199,7 @@ def main():
     print("\n[*] revealed() after solve:", revealed_now)
 
     if revealed_now:
+        # Read the real flag
         flag = contract.functions.getFlag().call()
         print("[+] FLAG:", flag)
         if flag == EXPECTED_FLAG:
